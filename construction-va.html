@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>From Engineer to Construction VA — Land Your First Client in 30 Days</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --ink: #1a1208;
+    --ink-soft: #5a5040;
+    --paper: #f7f3ee;
+    --paper-warm: #ede8e0;
+    --accent: #1a6644;
+    --accent-light: #e3f0e8;
+    --gold: #c49a3c;
+    --gold-light: #fdf5e6;
+    --red: #8c2020;
+    --red-light: #faeaea;
+    --border: #d6cfc4;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── NOISE TEXTURE ── */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none; z-index: 999; opacity: .4;
+  }
+
+  /* ── LAYOUT ── */
+  .container { max-width: 680px; margin: 0 auto; padding: 0 24px; }
+
+  /* ── TOPBAR ── */
+  .topbar {
+    background: var(--accent);
+    color: #fff;
+    text-align: center;
+    padding: 10px 24px;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: .02em;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    padding: 80px 24px 64px;
+    max-width: 680px;
+    margin: 0 auto;
+    text-align: center;
+    position: relative;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--gold-light);
+    border: 1px solid #e0c97c;
+    color: #7a5a0a;
+    padding: 6px 16px;
+    border-radius: 100px;
+    font-size: 13px;
+    font-weight: 500;
+    margin-bottom: 32px;
+  }
+  .hero-badge::before { content: '★'; font-size: 11px; }
+
+  .hero h1 {
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-size: clamp(32px, 6vw, 52px);
+    line-height: 1.18;
+    letter-spacing: -.02em;
+    margin-bottom: 24px;
+    color: var(--ink);
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .hero-sub {
+    font-size: 17px;
+    color: var(--ink-soft);
+    max-width: 520px;
+    margin: 0 auto 40px;
+    line-height: 1.6;
+  }
+
+  .hero-cta-group { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+
+  .btn-primary {
+    display: inline-block;
+    background: var(--accent);
+    color: #fff;
+    padding: 16px 44px;
+    border-radius: 8px;
+    font-size: 17px;
+    font-weight: 600;
+    text-decoration: none;
+    letter-spacing: -.01em;
+    transition: background .2s, transform .15s;
+    box-shadow: 0 4px 20px rgba(26,102,68,.25);
+  }
+  .btn-primary:hover { background: #155637; transform: translateY(-2px); }
+
+  .hero-note { font-size: 13px; color: var(--ink-soft); }
+
+  /* ── DIVIDER ── */
+  .divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 56px 0;
+  }
+
+  /* ── SECTIONS ── */
+  .section { margin-bottom: 0; }
+
+  h2 {
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-size: clamp(26px, 4.5vw, 36px);
+    line-height: 1.2;
+    margin-bottom: 20px;
+    letter-spacing: -.02em;
+  }
+  h3 {
+    font-size: 19px;
+    font-weight: 600;
+    margin-bottom: 14px;
+  }
+  p { margin-bottom: 18px; font-size: 16px; color: var(--ink); }
+  p:last-child { margin-bottom: 0; }
+  strong { font-weight: 600; }
+
+  /* ── PAIN BLOCK ── */
+  .pain-block {
+    background: var(--paper-warm);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 28px;
+    margin: 28px 0;
+  }
+  .pain-block-title {
+    font-weight: 600;
+    font-size: 15px;
+    margin-bottom: 18px;
+  }
+  .list-item {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 14px;
+    font-size: 15px;
+    line-height: 1.5;
+    align-items: flex-start;
+  }
+  .list-item:last-child { margin-bottom: 0; }
+
+  .icon-check, .icon-x {
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    margin-top: 2px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .icon-check { background: var(--accent); }
+  .icon-x { background: var(--red); }
+  .icon-check svg, .icon-x svg { width: 11px; height: 11px; }
+
+  /* ── REFRAME BOX ── */
+  .reframe {
+    border-left: 3px solid var(--gold);
+    background: var(--gold-light);
+    padding: 20px 24px;
+    border-radius: 0 10px 10px 0;
+    margin: 24px 0;
+    font-size: 16px;
+  }
+
+  /* ── MODULE CARDS ── */
+  .week-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .module-card {
+    display: grid;
+    grid-template-columns: 40px 1fr;
+    gap: 16px;
+    padding: 22px 0;
+    border-bottom: 1px solid var(--border);
+    align-items: start;
+    animation: fadeUp .5s ease both;
+  }
+  .module-card:last-child { border-bottom: none; }
+
+  .module-num {
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-size: 28px;
+    color: var(--border);
+    line-height: 1;
+    padding-top: 2px;
+  }
+  .module-title {
+    font-size: 17px;
+    font-weight: 600;
+    margin-bottom: 5px;
+  }
+  .module-obj {
+    font-size: 14px;
+    color: var(--ink-soft);
+    line-height: 1.55;
+  }
+
+  .week-block { margin-bottom: 36px; }
+
+  /* ── COMPARISON ── */
+  .comparison {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin: 28px 0;
+  }
+  .compare-col {
+    background: var(--paper-warm);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 22px;
+  }
+  .compare-col.highlight {
+    background: var(--accent-light);
+    border-color: #9fcdb1;
+  }
+  .compare-col-title {
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  .compare-col.highlight .compare-col-title {
+    border-color: #9fcdb1;
+    color: var(--accent);
+  }
+  .compare-col .list-item { font-size: 13px; }
+
+  /* ── BONUSES ── */
+  .bonus-card {
+    border: 1px dashed var(--border);
+    border-radius: 12px;
+    padding: 22px 24px;
+    margin-bottom: 14px;
+    display: grid;
+    grid-template-columns: 40px 1fr;
+    gap: 16px;
+    align-items: start;
+  }
+  .bonus-icon {
+    width: 40px; height: 40px;
+    background: var(--gold-light);
+    border: 1px solid #e0c97c;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+  }
+  .bonus-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 4px;
+  }
+  .bonus-title { font-weight: 600; font-size: 15px; margin-bottom: 5px; }
+  .bonus-desc { font-size: 14px; color: var(--ink-soft); line-height: 1.5; }
+
+  /* ── FAQ ── */
+  .faq-item {
+    border-bottom: 1px solid var(--border);
+    overflow: hidden;
+  }
+  .faq-q {
+    padding: 18px 0;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    user-select: none;
+  }
+  .faq-q:hover { color: var(--accent); }
+  .faq-toggle {
+    font-size: 22px;
+    font-weight: 300;
+    color: var(--ink-soft);
+    flex-shrink: 0;
+    transition: transform .2s;
+  }
+  .faq-item.open .faq-toggle { transform: rotate(45deg); }
+  .faq-a {
+    display: none;
+    padding: 0 0 20px;
+    font-size: 14px;
+    color: var(--ink-soft);
+    line-height: 1.7;
+  }
+  .faq-item.open .faq-a { display: block; }
+
+  /* ── PRICE CARD ── */
+  .price-card {
+    background: var(--ink);
+    color: var(--paper);
+    border-radius: 20px;
+    padding: 48px 40px;
+    text-align: center;
+  }
+  .price-eyebrow {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    opacity: .5;
+    margin-bottom: 16px;
+  }
+  .price-amount {
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-size: 72px;
+    line-height: 1;
+    margin-bottom: 6px;
+    letter-spacing: -.03em;
+  }
+  .price-note {
+    font-size: 14px;
+    opacity: .6;
+    margin-bottom: 36px;
+  }
+  .price-list {
+    display: inline-flex;
+    flex-direction: column;
+    gap: 10px;
+    text-align: left;
+    margin-bottom: 36px;
+  }
+  .price-list .list-item {
+    font-size: 14px;
+  }
+  .price-list .icon-check { background: #2d9e6b; }
+
+  .btn-primary-light {
+    display: inline-block;
+    background: var(--paper);
+    color: var(--ink);
+    padding: 16px 44px;
+    border-radius: 8px;
+    font-size: 17px;
+    font-weight: 600;
+    text-decoration: none;
+    letter-spacing: -.01em;
+    transition: background .2s, transform .15s;
+  }
+  .btn-primary-light:hover { background: #e8e0d4; transform: translateY(-2px); }
+
+  .price-foot {
+    font-size: 13px;
+    opacity: .5;
+    margin-top: 20px;
+  }
+
+  /* ── FINAL CLOSE ── */
+  .final {
+    text-align: center;
+    padding: 48px 24px 80px;
+    max-width: 520px;
+    margin: 0 auto;
+  }
+  .final p { font-size: 16px; color: var(--ink-soft); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .fade-in { animation: fadeUp .6s ease both; }
+  .fade-in-delay-1 { animation: fadeUp .6s .1s ease both; }
+  .fade-in-delay-2 { animation: fadeUp .6s .2s ease both; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 520px) {
+    .comparison { grid-template-columns: 1fr; }
+    .price-card { padding: 36px 24px; }
+    .price-amount { font-size: 56px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">For Filipino engineers ready to work remotely — ₱799 one-time</div>
+
+<!-- HERO -->
+<div class="hero fade-in">
+  <div class="hero-badge">For Filipino engineers ready to work remotely</div>
+  <h1>You already have the skills.<br><em>You just haven't packaged them yet.</em></h1>
+  <p class="hero-sub">Go from "I don't know where to start" to your first paying construction VA client in 30 days — using the engineering degree you already have.</p>
+  <div class="hero-cta-group">
+    <a href="#enroll" class="btn-primary">Start my 30-day plan →</a>
+    <span class="hero-note">₱799 · One-time · Lifetime access</span>
+  </div>
+</div>
+
+<div class="container">
+
+  <hr class="divider"/>
+
+  <!-- PROBLEM -->
+  <div class="section fade-in-delay-1">
+    <h2>This probably sounds familiar</h2>
+    <p>You see other engineers posting about their remote work setup — earning in dollars, working from home, no commute, no 6AM site visits. And you think: <em>"How did they get there?"</em></p>
+    <p>So you start looking into it. You watch YouTube videos. You join Facebook groups. But nobody tells you <strong>what to apply for</strong>, <strong>how to position yourself</strong>, or <strong>what clients actually expect</strong> from a construction VA.</p>
+
+    <div class="pain-block">
+      <div class="pain-block-title">Meanwhile, you keep running into the same walls:</div>
+      <div class="list-item"><div class="icon-x"><svg viewBox="0 0 12 12" fill="none"><path d="M3 3l6 6M9 3L3 9" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg></div><span>You open Upwork, stare at the screen, and close the tab — because your profile is blank and you don't know what to write</span></div>
+      <div class="list-item"><div class="icon-x"><svg viewBox="0 0 12 12" fill="none"><path d="M3 3l6 6M9 3L3 9" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg></div><span>You have a civil engineering degree but no idea how to turn that into a service someone would pay for online</span></div>
+      <div class="list-item"><div class="icon-x"><svg viewBox="0 0 12 12" fill="none"><path d="M3 3l6 6M9 3L3 9" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg></div><span>You see postings asking for "PlanSwift" or "Bluebeam" and wonder if you need months of training first</span></div>
+      <div class="list-item"><div class="icon-x"><svg viewBox="0 0 12 12" fill="none"><path d="M3 3l6 6M9 3L3 9" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg></div><span>You keep telling yourself "next week I'll figure it out" — and next week becomes next month</span></div>
+      <div class="list-item"><div class="icon-x"><svg viewBox="0 0 12 12" fill="none"><path d="M3 3l6 6M9 3L3 9" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg></div><span>Deep down, you wonder: "Am I really qualified enough for this?"</span></div>
+    </div>
+
+    <div class="reframe">
+      Here's what nobody tells you: <strong>the gap between where you are and your first client is not a skills gap. It's a packaging gap.</strong> You already understand construction. You can read plans. You know what a BOQ is. That's 80% of what international clients need.
+    </div>
+  </div>
+
+  <hr class="divider"/>
+
+  <!-- THE COURSE -->
+  <div class="section">
+    <h2>From Engineer to Construction VA: Land Your First Client in 30 Days</h2>
+    <p>This is not a "learn about freelancing" course. It's a 30-day action plan. Every module ends with something you can show — a skill mapped, a sample built, a proposal sent. By the end, you're not <em>thinking</em> about becoming a VA. You're working as one.</p>
+
+    <h3 style="margin-top:36px;">The 6-module roadmap</h3>
+
+    <!-- Week 1 -->
+    <div class="week-block">
+      <div class="week-label">Week 1</div>
+      <div class="module-card">
+        <div class="module-num">01</div>
+        <div>
+          <div class="module-title">Own your edge</div>
+          <div class="module-obj">Identify 3 VA services you can already offer using your engineering background</div>
+        </div>
+      </div>
+      <div class="module-card">
+        <div class="module-num">02</div>
+        <div>
+          <div class="module-title">Learn the tools that pay</div>
+          <div class="module-obj">Complete a basic quantity takeoff in PlanSwift and format it in Excel the way international clients expect</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Week 2 -->
+    <div class="week-block">
+      <div class="week-label">Week 2</div>
+      <div class="module-card">
+        <div class="module-num">03</div>
+        <div>
+          <div class="module-title">Build your proof</div>
+          <div class="module-obj">Create 2 portfolio samples (material takeoff + BOQ) using real sample plans</div>
+        </div>
+      </div>
+      <div class="module-card">
+        <div class="module-num">04</div>
+        <div>
+          <div class="module-title">Set up your storefront</div>
+          <div class="module-obj">Publish a client-ready Upwork profile with a construction-specific headline, summary, and portfolio</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Week 3 -->
+    <div class="week-block">
+      <div class="week-label">Week 3</div>
+      <div class="module-card">
+        <div class="module-num">05</div>
+        <div>
+          <div class="module-title">Send proposals that win</div>
+          <div class="module-obj">Write and submit 3 real proposals to actual construction VA job postings</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Week 4 -->
+    <div class="week-block">
+      <div class="week-label">Week 4</div>
+      <div class="module-card">
+        <div class="module-num">06</div>
+        <div>
+          <div class="module-title">Land and survive week one</div>
+          <div class="module-obj">Ace the client interview and deliver your first task on time and on spec</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <hr class="divider"/>
+
+  <!-- COMPARISON -->
+  <div class="section">
+    <h2>This isn't another generic VA course</h2>
+
+    <div class="comparison">
+      <div class="compare-col">
+        <div class="compare-col-title">Generic VA courses</div>
+        <div class="list-item"><div class="icon-x"><svg viewBox="0 0 12 12" fill="none"><path d="M3 3l6 6M9 3L3 9" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg></div><span>Teach admin skills — email, scheduling, data entry</span></div>
+        <div class="list-item"><div class="icon-x"><svg viewBox="0 0 12 12" fill="none"><path d="M3 3l6 6M9 3L3 9" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg></div><span>No industry focus</span></div>
+        <div class="list-item"><div class="icon-x"><svg viewBox="0 0 12 12" fill="none"><path d="M3 3l6 6M9 3L3 9" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg></div><span>End with "now go find clients"</span></div>
+      </div>
+      <div class="compare-col highlight">
+        <div class="compare-col-title">This course</div>
+        <div class="list-item"><div class="icon-check"><svg viewBox="0 0 12 12" fill="none"><path d="M2.5 6.5l2.5 2.5 4.5-5" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span>Built for engineers entering construction VA work</span></div>
+        <div class="list-item"><div class="icon-check"><svg viewBox="0 0 12 12" fill="none"><path d="M2.5 6.5l2.5 2.5 4.5-5" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span>Teaches tools clients actually ask for</span></div>
+        <div class="list-item"><div class="icon-check"><svg viewBox="0 0 12 12" fill="none"><path d="M2.5 6.5l2.5 2.5 4.5-5" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span>Ends with proposals sent and interviews prepped</span></div>
+      </div>
+    </div>
+
+    <p>Most VA courses are built for people starting from zero. That's not you. You're an engineer. You don't need someone to teach you what a foundation is. You need someone to show you how to turn what you already know into a remote income.</p>
+  </div>
+
+  <hr class="divider"/>
+
+  <!-- BONUSES -->
+  <div class="section">
+    <h2>Included when you enroll</h2>
+
+    <div class="bonus-card">
+      <div class="bonus-icon">📄</div>
+      <div>
+        <div class="bonus-label">Bonus 1</div>
+        <div class="bonus-title">Upwork profile template</div>
+        <div class="bonus-desc">A fill-in-the-blank profile specifically written for construction VAs. Headline, summary, skills section — just add your details and publish.</div>
+      </div>
+    </div>
+    <div class="bonus-card">
+      <div class="bonus-icon">✉️</div>
+      <div>
+        <div class="bonus-label">Bonus 2</div>
+        <div class="bonus-title">Proposal swipe file</div>
+        <div class="bonus-desc">3 proven proposal templates for different types of construction VA jobs — estimating, document control, and project support. Customize and send.</div>
+      </div>
+    </div>
+    <div class="bonus-card">
+      <div class="bonus-icon">📐</div>
+      <div>
+        <div class="bonus-label">Bonus 3</div>
+        <div class="bonus-title">Sample plans + practice takeoff set</div>
+        <div class="bonus-desc">Real residential plans you can use to build your portfolio samples in Module 3 — no need to search for practice materials yourself.</div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider"/>
+
+  <!-- WHO IT'S FOR -->
+  <div class="section">
+    <h2>This is for you if...</h2>
+
+    <div class="list-item" style="margin-bottom:16px;font-size:16px;"><div class="icon-check"><svg viewBox="0 0 12 12" fill="none"><path d="M2.5 6.5l2.5 2.5 4.5-5" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span>You're a Filipino engineer (civil, structural, or related) who wants to work remotely in construction</span></div>
+    <div class="list-item" style="margin-bottom:16px;font-size:16px;"><div class="icon-check"><svg viewBox="0 0 12 12" fill="none"><path d="M2.5 6.5l2.5 2.5 4.5-5" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span>You've been curious about VA work but don't know the first real step</span></div>
+    <div class="list-item" style="margin-bottom:16px;font-size:16px;"><div class="icon-check"><svg viewBox="0 0 12 12" fill="none"><path d="M2.5 6.5l2.5 2.5 4.5-5" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span>You're willing to put in 1–2 hours a day for 30 days to make this happen</span></div>
+    <div class="list-item" style="margin-bottom:16px;font-size:16px;"><div class="icon-check"><svg viewBox="0 0 12 12" fill="none"><path d="M2.5 6.5l2.5 2.5 4.5-5" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span>You want a clear plan — not more YouTube videos telling you to "just start"</span></div>
+
+    <div class="pain-block" style="margin-top:28px;">
+      <div class="pain-block-title">This is NOT for you if...</div>
+      <div class="list-item" style="font-size:15px;"><div class="icon-x"><svg viewBox="0 0 12 12" fill="none"><path d="M3 3l6 6M9 3L3 9" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg></div><span>You want passive income or a "get rich quick" scheme — this is real work</span></div>
+      <div class="list-item" style="font-size:15px;"><div class="icon-x"><svg viewBox="0 0 12 12" fill="none"><path d="M3 3l6 6M9 3L3 9" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg></div><span>You're looking for general VA training (email, social media, scheduling)</span></div>
+      <div class="list-item" style="font-size:15px;"><div class="icon-x"><svg viewBox="0 0 12 12" fill="none"><path d="M3 3l6 6M9 3L3 9" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg></div><span>You're not willing to apply to real jobs during the course</span></div>
+    </div>
+  </div>
+
+  <hr class="divider"/>
+
+  <!-- FAQ -->
+  <div class="section">
+    <h2>Common questions</h2>
+    <div id="faq-list">
+      <div class="faq-item">
+        <div class="faq-q">I only have a few months of experience. Is that enough?<span class="faq-toggle">+</span></div>
+        <div class="faq-a">Yes. Your clients aren't hiring you for 10 years of experience — they're hiring you because you can read plans, understand construction, and do a takeoff. That already puts you ahead of 90% of generic VAs applying for these jobs.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">I don't know PlanSwift or Bluebeam yet.<span class="faq-toggle">+</span></div>
+        <div class="faq-a">Module 2 covers exactly this. You don't need to be an expert — you need working-level skill in the 20% of the tool that handles 80% of real jobs. That's what we teach.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">What if I don't get a client in 30 days?<span class="faq-toggle">+</span></div>
+        <div class="faq-a">The 30-day frame is a target, not a guarantee. What the course guarantees is that by day 30, you'll have a live profile, a real portfolio, submitted proposals, and interview prep done. You'll be actively in the game, not still wondering how to start.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">I'm currently employed full-time. Do I have time for this?<span class="faq-toggle">+</span></div>
+        <div class="faq-a">The course is designed for 1–2 hours per day. Most students do modules in the evening after work. Each module has one clear deliverable — no endless video lectures to sit through.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Isn't ₱799 expensive for a course?<span class="faq-toggle">+</span></div>
+        <div class="faq-a">A single construction VA project on Upwork pays $50–200+. One project covers your course investment 3–15x over. The question isn't whether you can afford this course — it's how much longer you can afford to keep wondering how to start.</div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider"/>
+
+  <!-- ABOUT -->
+  <div class="section">
+    <h2>Why I built this</h2>
+    <p>I'm not a freelancing guru with 10 years of VA experience. I'm a Filipino engineer who made the leap — from local work to landing my first international construction VA client.</p>
+    <p>I remember exactly what it felt like to stare at Upwork and not know what to write. To wonder if my skills were "enough." To ask friends for advice and get vague answers like <em>"just apply lang."</em></p>
+    <p>I built this course because I wish it existed when I was starting. Every module comes from what I actually did — the exact steps, the mistakes, the preparation that worked.</p>
+    <div class="reframe" style="font-style:italic;">
+      "I'm not the guru on the mountaintop. I'm the person who just walked through the door — and I'm holding it open for you."
+    </div>
+  </div>
+
+  <hr class="divider"/>
+
+  <!-- PRICE -->
+  <div class="section" id="enroll">
+    <div class="price-card">
+      <div class="price-eyebrow">Enroll now</div>
+      <div class="price-amount">₱799</div>
+      <div class="price-note">One-time payment · Lifetime access · All 6 modules + bonuses included</div>
+      <div class="price-list">
+        <div class="list-item"><div class="icon-check"><svg viewBox="0 0 12 12" fill="none"><path d="M2.5 6.5l2.5 2.5 4.5-5" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span>6 action-based modules</span></div>
+        <div class="list-item"><div class="icon-check"><svg viewBox="0 0 12 12" fill="none"><path d="M2.5 6.5l2.5 2.5 4.5-5" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span>Upwork profile template</span></div>
+        <div class="list-item"><div class="icon-check"><svg viewBox="0 0 12 12" fill="none"><path d="M2.5 6.5l2.5 2.5 4.5-5" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span>3 proposal templates</span></div>
+        <div class="list-item"><div class="icon-check"><svg viewBox="0 0 12 12" fill="none"><path d="M2.5 6.5l2.5 2.5 4.5-5" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span>Practice plans + takeoff set</span></div>
+        <div class="list-item"><div class="icon-check"><svg viewBox="0 0 12 12" fill="none"><path d="M2.5 6.5l2.5 2.5 4.5-5" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span>Lifetime updates</span></div>
+      </div>
+      <a href="#" class="btn-primary-light">Start my 30-day plan →</a>
+      <div class="price-foot">One construction VA project pays $50–200+. One project covers this course 3–15× over.</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- FINAL CLOSE -->
+<div class="final">
+  <p>30 days from now, you'll either have a live profile, a real portfolio, and proposals out in the world — or you'll still be watching YouTube videos about how to start freelancing. The difference is deciding to start.</p>
+</div>
+
+<script>
+  // FAQ accordion
+  document.querySelectorAll('.faq-q').forEach(q => {
+    q.addEventListener('click', () => {
+      const item = q.parentElement;
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
+    });
+  });
+</script>
+</body>
+</html>
